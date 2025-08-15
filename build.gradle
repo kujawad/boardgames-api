@@ -1,0 +1,108 @@
+buildscript {
+	repositories {
+		mavenCentral()
+	}
+	dependencies {
+		classpath 'org.liquibase:liquibase-gradle-plugin:3.0.1'
+		classpath 'org.liquibase:liquibase-core:4.31.1'
+	}
+}
+
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.4'
+	id 'io.spring.dependency-management' version '1.1.7'
+	id 'org.hibernate.orm' version '6.6.22.Final'
+	id 'org.graalvm.buildtools.native' version '0.10.6'
+	id 'org.liquibase.gradle' version '3.0.2'
+}
+
+group = 'org.kiedygramy'
+version = '0.0.1-SNAPSHOT'
+description = 'Backend for KiedyGramy'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(24)
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+	gradlePluginPortal()
+}
+
+liquibase {
+	activities {
+		doFirst {
+			if (!project.hasProperty('runList')) {
+				project.ext.runList = 'local'
+			}
+		}
+		local {
+			changelogFile 'src/main/resources/db/changelog/db.changelog-master.xml'
+			defaultSchemaName 'boardgames-api'
+			url 'jdbc:postgresql://localhost:5432/boardgames-api?currentSchema=boardgames-api'
+			username 'postgres'
+			password 'postgres'
+			driver 'org.postgresql.Driver'
+			classpath "$rootDir"
+		}
+		prod {
+			changelogFile 'src/main/resources/db/changelog/db.changelog-master.xml'
+			defaultSchemaName 'boardgames-api'
+			url System.getenv('JDBC_DATABASE_URL')
+			username System.getenv('JDBC_DATABASE_USERNAME')
+			password System.getenv('JDBC_DATABASE_PASSWORD')
+			driver 'org.postgresql.Driver'
+			classpath "$rootDir"
+		}
+	}
+	runList = project.ext.runList
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+
+	liquibaseRuntime 'org.liquibase:liquibase-core:4.31.1'
+	liquibaseRuntime 'info.picocli:picocli:4.6.1'
+	liquibaseRuntime 'org.postgresql:postgresql:42.7.7'
+
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+
+	runtimeOnly 'org.postgresql:postgresql'
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+	testImplementation 'org.testcontainers:junit-jupiter'
+	testImplementation 'org.testcontainers:postgresql'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+}
+
+hibernate {
+	enhancement {
+		enableAssociationManagement.set(true)
+	}
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+tasks.register('local') {
+	bootRun { systemProperty 'spring.profiles.active', 'local' }
+}
+
+bootRun.mustRunAfter local
