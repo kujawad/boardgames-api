@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <changeSet id="1755308365118-2" author="admin">
+        <loadData file="boardgames.csv"
+                  tableName="boardgames"
+                  relativeToChangelogFile="true"
+                  encoding="UTF-8">
+            <column header="bgg_id" name="bgg_id" type="NUMERIC"/>
+            <column header="name" name="name" type="STRING"/>
+            <column header="year_published" name="year_published" type="NUMERIC"/>
+            <column header="bgg_rank" name="bgg_rank" type="NUMERIC"/>
+            <column header="bgg_average" name="bgg_average" type="NUMERIC"/>
+            <column header="is_expansion" name="is_expansion" type="BOOLEAN"/>
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

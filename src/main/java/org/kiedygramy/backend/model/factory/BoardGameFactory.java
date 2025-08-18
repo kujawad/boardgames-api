@@ -6,8 +6,9 @@ import org.kiedygramy.backend.model.boardgame.BoardGame;
 public final class BoardGameFactory {
 
     public static BoardGame create(final BoardGameRequest request) {
-        return new BoardGame.Builder().withName(request.getName())
-                                      .withRating(request.getRating())
-                                      .build();
+        return BoardGame.builder()
+                        .withName(request.getName())
+                        .withRating(request.getRating())
+                        .build();
     }
 }

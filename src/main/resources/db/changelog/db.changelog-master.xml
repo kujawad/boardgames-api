@@ -4,6 +4,7 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd">
-
-    <include file="migration/db.changelog-dkujawa-1.xml" relativeToChangelogFile="true"/>
+    <include file="init/db.changelog-init.xml" relativeToChangelogFile="true"/>
+    <include file="2025/08/16-01-changelog.xml" relativeToChangelogFile="true"/>
+    <include file="2025/08/16-02-changelog.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>

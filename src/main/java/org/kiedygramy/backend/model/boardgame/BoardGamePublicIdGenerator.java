@@ -10,7 +10,7 @@ final class BoardGamePublicIdGenerator {
 
     static String generate() {
         final var randomDigits = IntStream.range(0, 6)
-                                          .map(_ -> ThreadLocalRandom.current()
+                                          .map(idx -> ThreadLocalRandom.current()
                                                                      .nextInt(10))
                                           .mapToObj(String::valueOf)
                                           .collect(Collectors.joining());

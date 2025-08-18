@@ -1,19 +1,21 @@
 package org.kiedygramy.backend.dto.response;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonInclude;
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
+import org.kiedygramy.backend.dto.BaseResponse;
 
 @Getter
-@AllArgsConstructor
-@JsonIgnoreProperties(ignoreUnknown = true)
-@JsonInclude(JsonInclude.Include.NON_NULL)
-@NoArgsConstructor(access = AccessLevel.PRIVATE)
-public class BoardGameResponse {
-
-    private String name;
-    private int rating;
+@RequiredArgsConstructor
+@Builder(setterPrefix = "with")
+public class BoardGameResponse extends BaseResponse {
+    private final String name;
+    private final Integer rating;
+    private final String publicId;
+    private final Integer yearPublished;
+    private final Long bggId;
+    private final Integer bggRank;
+    private final Double bggAverage;
+    private final Boolean isExpansion;
 }
+
